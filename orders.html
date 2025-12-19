@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>История заказов - Food Construct</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <style>
+        .table-container { margin: 20px 0; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; vertical-align: top; }
+        th { background-color: #f4f4f4; font-weight: bold; }
+        .actions-cell { white-space: nowrap; }
+        .icon-btn { cursor: pointer; margin-right: 8px; font-size: 1.2em; border: none; background: none; }
+        
+        /* Стили модальных окон */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); z-index: 1000;
+            display: flex; justify-content: center; align-items: center;
+        }
+        .modal-window {
+            background: white; padding: 25px; border-radius: 8px;
+            width: 90%; max-width: 600px; position: relative;
+            max-height: 90vh; overflow-y: auto;
+        }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .modal-title { font-size: 1.5em; font-weight: bold; }
+        .close-btn { cursor: pointer; font-size: 1.5em; background: none; border: none; }
+        .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+        .modal-body p { margin: 10px 0; }
+        .modal-body label { display: block; margin-top: 10px; font-weight: bold; }
+        .modal-body input, .modal-body textarea { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        
+        /* Утилитные классы */
+        .hidden { display: none !important; }
+        .btn-primary { background-color: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; }
+        .btn-danger { background-color: #f44336; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; }
+        .btn-secondary { background-color: #ccc; color: black; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Food Construct</h1>
+        <nav>
+            <a href="landing.html">Главная</a> <a href="index.html">Собрать ланч</a>
+            <a href="order.html">Оформить заказ</a>
+            <a href="orders.html">Заказы</a>
+            <a href="#">Контакты</a>
+        </nav>
+    </header>
+
+    <main style="max-width: 1200px; margin: 0 auto; padding: 20px;">
+        <h2>История заказов</h2>
+        
+        <div class="table-container">
+            <table id="orders-table">
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Дата оформления</th>
+                        <th>Состав заказа</th>
+                        <th>Стоимость</th>
+                        <th>Время доставки</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </div>
+    </main>
+
+    <div id="modal-view" class="modal-overlay hidden">
+        <div class="modal-window">
+            <div class="modal-header">
+                <span class="modal-title">Просмотр заказа</span>
+                <button class="close-btn" onclick="closeModal('modal-view')">×</button>
+            </div>
+            <div class="modal-body" id="view-body">
+                </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('modal-view')">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-edit" class="modal-overlay hidden">
+        <div class="modal-window">
+            <div class="modal-header">
+                <span class="modal-title">Редактирование заказа</span>
+                <button class="close-btn" onclick="closeModal('modal-edit')">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="edit-form">
+                    <input type="hidden" id="edit-id" name="id">
+                    
+                    <label>Дата оформления</label>
+                    <div id="edit-date-display" style="padding: 8px; background: #eee;"></div>
+
+                    <label for="edit-name">Имя</label>
+                    <input type="text" id="edit-name" name="full_name" required>
+
+                    <label for="edit-phone">Телефон</label>
+                    <input type="tel" id="edit-phone" name="phone" required>
+
+                    <label for="edit-email">Email</label>
+                    <input type="email" id="edit-email" name="email" required>
+
+                    <label for="edit-address">Адрес доставки</label>
+                    <input type="text" id="edit-address" name="delivery_address" required>
+
+                    <label>Тип доставки</label>
+                    <div style="margin-top: 5px;">
+                        <input type="radio" name="delivery_type" value="now" id="edit-type-now" style="width: auto;">
+                        <label for="edit-type-now" style="display:inline; font-weight:normal;">Как можно скорее</label>
+                        <br>
+                        <input type="radio" name="delivery_type" value="by_time" id="edit-type-time" style="width: auto;">
+                        <label for="edit-type-time" style="display:inline; font-weight:normal;">К указанному времени</label>
+                    </div>
+
+                    <div id="edit-time-container" class="hidden">
+                        <label for="edit-time">Время доставки</label>
+                        <input type="time" id="edit-time" name="delivery_time" min="07:00" max="23:00" step="300">
+                    </div>
+
+                    <label for="edit-comment">Комментарий</label>
+                    <textarea id="edit-comment" name="comment" rows="3"></textarea>
+                    
+                    <div style="margin-top: 15px; font-weight: bold;">Состав заказа:</div>
+                    <div id="edit-order-content" style="font-size: 0.9em; margin-bottom: 10px;"></div>
+                    <div id="edit-total-price" style="font-weight: bold;"></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('modal-edit')">Отмена</button>
+                <button class="btn-primary" onclick="saveOrder()">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-delete" class="modal-overlay hidden">
+        <div class="modal-window" style="max-width: 400px;">
+            <div class="modal-header">
+                <span class="modal-title">Удаление заказа</span>
+                <button class="close-btn" onclick="closeModal('modal-delete')">×</button>
+            </div>
+            <div class="modal-body">
+                <p>Вы уверены, что хотите ?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('modal-delete')">Отмена</button>
+                <button class="btn-danger" id="confirm-delete-btn">Да</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification hidden" style="position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #333; color: white; padding: 15px; border-radius: 5px; z-index: 2000;">
+        <span id="notification-text"></span>
+        <button onclick="this.parentElement.classList.add('hidden')" style="margin-left: 10px; background: none; border: none; color: #fff; cursor: pointer;">✕</button>
+    </div>
+
+    <script src="./script/orders-scripts.js"></script>
+</body>
+</html>

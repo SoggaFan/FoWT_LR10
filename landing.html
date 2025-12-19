@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Construct - Главная</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="#">Food Construct</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="landing.html">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Собрать ланч</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="orders.html">Мои заказы</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mb-5">
+        <div class="p-5 bg-danger text-white rounded-3">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <h1 class="display-4 fw-bold">Конструктор обедов</h1>
+                    <p class="fs-4">Быстро. Вкусно. Недорого. Собери свой ланч сам прямо сейчас.</p>
+                    <a href="index.html" class="btn btn-warning btn-lg mt-3">Перейти к меню</a>
+                </div>
+                <div class="col-lg-5 mt-4 mt-lg-0 text-center">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&w=400&q=80" 
+                         class="img-fluid border border-4 border-white rounded" alt="Еда">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mb-5">
+        <h2 class="text-center mb-4 border-bottom pb-2">Почему мы?</h2>
+        <div class="row text-center g-4">
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <i class="bi bi-clock-fill text-primary" style="font-size: 3rem;"></i>
+                        <h5 class="card-title mt-3">Быстро</h5>
+                        <p class="card-text">Доставка за 30 минут или пицца в подарок.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <i class="bi bi-wallet-fill text-success" style="font-size: 3rem;"></i>
+                        <h5 class="card-title mt-3">Дешево</h5>
+                        <p class="card-text">Обеды от 200 рублей. Скидки студентам.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <i class="bi bi-emoji-smile-fill text-warning" style="font-size: 3rem;"></i>
+                        <h5 class="card-title mt-3">Вкусно</h5>
+                        <p class="card-text">Только свежие продукты и лучшие повара.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="bg-secondary text-white py-5 mb-5 text-center">
+        <div class="container">
+            <h2>Проголодался?</h2>
+            <p class="lead">Жми на кнопку ниже и закажи еду!</p>
+            <a href="index.html" class="btn btn-warning btn-lg">Заказать еду</a>
+        </div>
+    </section>
+
+    <div class="container mb-5">
+        <div class="row">
+            <div class="col-md-5 mb-4">
+                <div class="p-4 bg-white border rounded">
+                    <h3>Наши контакты</h3>
+                    <ul class="list-unstyled mt-3">
+                        <li class="mb-2">
+                            <strong>Адрес:</strong><br> ул. Пушкина, д. Колотушкина
+                        </li>
+                        <li class="mb-2">
+                            <strong>Телефон:</strong><br> +7 (999) 000-00-00
+                        </li>
+                        <li class="mb-2">
+                            <strong>Почта:</strong><br> food@example.com
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-7">
+                <div class="p-4 bg-white border rounded">
+                    <h3>Напишите нам</h3>
+                    <form>
+                        <div class="mb-3">
+                            <label for="exampleInputName" class="form-label">Имя</label>
+                            <input type="text" class="form-control" id="exampleInputName">
+                        </div>
+                        <div class="mb-3">
+                            <label for="exampleInputEmail1" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="exampleInputEmail1">
+                        </div>
+                        <div class="mb-3">
+                            <label for="exampleFormControlTextarea1" class="form-label">Сообщение</label>
+                            <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="exampleCheck1">
+                            <label class="form-check-label" for="exampleCheck1">Согласен с правилами</label>
+                        </div>
+                        <button type="submit" class="btn btn-danger">Отправить</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center py-3">
+        <div class="container">
+            <p class="mb-0">© 2024 Food Construct Labs</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
